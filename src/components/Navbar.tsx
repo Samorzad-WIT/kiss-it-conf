@@ -35,9 +35,9 @@ export const Navbar = () => {
   const kontakt = navLinks[navLinks.length - 1];
 
   const outlineCtaClass =
-    'inline-flex h-[30px] items-center rounded-[30px] border border-[#837694] px-3 font-display text-sm tracking-widest text-kiss-accent transition-colors hover:border-kiss-accent';
+    'inline-flex h-10 items-center rounded-[30px] border border-[#837694] px-4 font-display text-xl tracking-widest text-kiss-accent transition-colors hover:border-kiss-accent';
   const solidCtaClass =
-    'inline-flex h-[30px] items-center rounded-[30px] bg-kiss-accent px-3 font-display text-sm tracking-widest text-kiss-bg transition-colors hover:bg-kiss-accent/90';
+    'inline-flex h-10 items-center rounded-[30px] bg-kiss-accent px-4 font-display text-xl tracking-widest text-kiss-bg transition-colors hover:bg-kiss-accent/90';
 
   return (
     <nav
@@ -63,7 +63,7 @@ export const Navbar = () => {
               <a
                 key={item.label}
                 href={item.href}
-                className="group relative whitespace-nowrap font-display text-sm tracking-widest text-[#d1d5db] transition-colors hover:text-kiss-accent"
+                className="group relative whitespace-nowrap font-display text-xl tracking-widest text-[#d1d5db] transition-colors hover:text-kiss-accent"
               >
                 {item.label}
                 <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-kiss-accent transition-all group-hover:w-full" />
@@ -112,7 +112,7 @@ export const Navbar = () => {
                 key={item.label}
                 href={item.href}
                 onClick={handleLinkClick}
-                className="border-b border-kiss-ice/10 py-2 font-display text-sm tracking-widest text-[#d1d5db] transition-colors last:border-b-0 hover:text-kiss-accent"
+                className="border-b border-kiss-ice/10 py-2 font-display text-xl tracking-widest text-[#d1d5db] transition-colors last:border-b-0 hover:text-kiss-accent"
               >
                 {item.label}
               </a>
@@ -127,8 +127,8 @@ export const Navbar = () => {
                   onClick={handleLinkClick}
                   className={
                     cta.variant === 'solid'
-                      ? 'inline-flex h-10 items-center justify-center rounded-[30px] bg-kiss-accent font-display text-sm tracking-widest text-kiss-bg'
-                      : 'inline-flex h-10 items-center justify-center rounded-[30px] border border-[#837694] font-display text-sm tracking-widest text-kiss-accent'
+                      ? 'inline-flex h-12 items-center justify-center rounded-[30px] bg-kiss-accent font-display text-xl tracking-widest text-kiss-bg'
+                      : 'inline-flex h-12 items-center justify-center rounded-[30px] border border-[#837694] font-display text-xl tracking-widest text-kiss-accent'
                   }
                 >
                   {cta.label}

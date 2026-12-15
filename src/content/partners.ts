@@ -96,7 +96,7 @@ export const tierOrder: PartnerTier[] = ["diament", "other"];
 
 /** CTA sekcji partnerskiej */
 export const partnerCta = {
-    title: "Chcesz zostać przyszłym partnerem?",
+    title: "Chcesz dołączyć do grona partnerów kolejnej edycji?",
     description: "Wspieraj lokalną społeczność IT i pokaż się setkom inżynierów.",
     linkText: "Napisz do nas",
     linkHref: "mailto:kiss-it@pwr.edu.pl",
@@ -104,6 +104,6 @@ export const partnerCta = {
 
 /** Nagłówek sekcji */
 export const partnersSectionHeader = {
-    title: "POPRZEDNI PARTNERZY WYDARZENIA",
+    title: "PARTNERZY WYDARZENIA 2026",
     subtitle: "Wspólnie tworzymy wyjątkowe doświadczenie dla społeczności IT",
 };

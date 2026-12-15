@@ -24,6 +24,6 @@ export { patrons } from "./patrons";
 export { kolaNaukowe } from "./kolaNaukowe";
 export { bartery } from "./bartery";
 export { whyAttendCards } from "./whyAttend";
-export { navLinks } from "./navbar";
+export { navLinks, navCtas } from "./navbar";
 export { footerData } from "./footer";
-export { photos } from "./photos";
+export { photos, photoRows } from "./photos";

@@ -8,7 +8,7 @@ export const BarterySection = () => {
         >
             <div className="max-w-7xl mx-auto px-6 text-center">
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 font-sans">
-                    POPRZEDNIE WSPÓŁPRACE BARTEROWE
+                    WSPÓŁPRACE BARTEROWE 2026<span className="text-kiss-pink">.</span>
                 </h2>
 
                 <div className="grid grid-cols-[repeat(auto-fit,11rem)] md:grid-cols-[repeat(auto-fit,12rem)] justify-center gap-8">
@@ -21,9 +21,9 @@ export const BarterySection = () => {
                             className="block h-26 md:h-22 w-44 md:w-48"
                         >
                             <div
-                                className="p-4 border bg-white/5 rounded-lg backdrop-blur-sm 
-                           hover:scale-110 border-[#fd00ff]/50 
-                           transition-all duration-300 cursor-pointer flex flex-col items-center gap-4 group h-full justify-start"
+                                className="p-4 kiss-liquid-glass 
+                           hover:scale-110 hover:z-10
+                           transition-[transform,background-color] duration-300 cursor-pointer flex flex-col items-center gap-4 group h-full justify-start"
                             >
                                 <div className="w-full h-32 flex items-center justify-center p-2 bg-white rounded-lg">
                                     <img

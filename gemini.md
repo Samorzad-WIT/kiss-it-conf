@@ -59,9 +59,14 @@ To add/edit site content, only touch files in `src/content/`.
 
 ## Design System
 
-- **Color palette**: Dark theme (`#000018` bg), accent green `#24ff54`, purple `#6715ff`, pink `#fd00ff`, lavender `#d2aeff`
-- **Fonts**: `Jersey 10` (display/mono) + `Inter` (sans body) via Google Fonts
-- **Style**: Retro-futuristic / cyberpunk aesthetic with pixel-art accents, scanline effects, neon glows, glassmorphism cards
+Źródło: makieta Figma "KISS IT PWr 2027" (zmienne `kiss/*`, `color/*`). Tokeny są w `tailwind.config.js` (klasy `kiss-*`) oraz jako zmienne CSS w `src/index.css`.
+
+- **Kolory**: `kiss-bg` `#000018` (hero, sekcje), `kiss-page` `#100c1d` (tło strony), `kiss-surface` `#020210` (ciemne sekcje), `kiss-footer` `#050510`, `kiss-accent` `#24ff54`, `kiss-purple` `#6715ff`, `kiss-pink` `#fd00ff`, `kiss-lavender` `#d2aeff`, `kiss-ice` `#f6ecff`
+- **Fonty**: `Jersey 10` (`font-display`) + `Inter` (`font-sans`), import w `src/index.css`
+- **Karty / zdjęcia**: promień 24 px (`rounded-card`), tło `kiss-ice/5`, zdjęcia z obramowaniem `kiss-ice/50`
+- **Nawigacja**: pływająca "pigułka" (promień 48 px, `kiss-bg/75`, obramowanie `kiss-ice/50`, blur 12 px), logo `public/logo_2027.svg`, ostatni link jako przycisk z obrysem
+- **Hero** (`HeroSection.tsx`): gradient róż → granat 30%, siatka 93 px (overlay), dwie warstwy `public/hero/liquid.webp` z `mix-blend-lighten`; gwiazdki z `public/hero/stars.webp` (`StarsOverlay`) nad całą stroną
+- **Styl**: Retro-futuristic / cyberpunk, pixel-art akcenty, neonowe poświaty, karty glassmorphism
 
 ## Notes
 

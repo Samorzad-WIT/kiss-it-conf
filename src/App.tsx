@@ -1,8 +1,6 @@
-// React unused in new JSX transform, but keeping for compatibility if needed or removing if strictly unused.
-// Linter complained about unused 'React'.
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
-import { ParticlesBackground } from "./components/ui/ParticlesBackground";
+import { StarsOverlay } from "./components/ui/StarsOverlay";
 import { HeroSection } from "./sections/HeroSection";
 
 import { SpeakersSection } from "./sections/SpeakersSection";
@@ -14,61 +12,27 @@ import { PatronsSection } from "./sections/PatronsSection";
 import { WhyAttendSection } from "./sections/WhyAttendSection.tsx";
 import { PhotosSection } from "./sections/PhotosSection";
 
-<link rel="icon" href="/wrss_logo.png" sizes="any" />;
+// Globalne style (fonty, kolory, scrollbar, zaznaczenie) są w src/index.css,
+// a tokeny kolorów w tailwind.config.js (kiss-*), zgodnie z makietą Figma.
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#100c1d] text-white selection:bg-[#fd00ff] selection:text-white font-sans">
-      {/* Animated particles background */}
-      <ParticlesBackground />
-
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Inter:wght@300;400;700;900&display=swap');
-        
-        html {
-          scroll-behavior: smooth;
-        }
-
-        :root {
-          --kiss-bg: #000018;
-          --kiss-accent: #24ff54;
-          --kiss-purple: #6715ff;
-          --kiss-pink: #fd00ff;
-        }
-
-        .font-display {
-          font-family: 'Jersey 10', cursive;
-        }
-        
-        .font-sans {
-          font-family: 'Inter', sans-serif;
-        }
-
-        ::-webkit-scrollbar {
-          width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-          background: #000018;
-        }
-        ::-webkit-scrollbar-thumb {
-          background: #24ff54;
-          border-radius: 4px;
-        }
-      `}</style>
+    <div className="relative min-h-screen bg-kiss-page text-white font-sans">
+      {/* Gwiazdki z makiety – statyczna nakładka na górze strony */}
+      <StarsOverlay />
 
       <Navbar />
 
       <main>
         <HeroSection />
         <WhyAttendSection />
+        <VenueSection />
         <PhotosSection />
-        <SpeakersSection />
-
         <PartnersSection />
         <PatronsSection />
         <KolaNaukoweSection />
         <BarterySection />
-        <VenueSection />
+        <SpeakersSection />
       </main>
 
       <Footer />

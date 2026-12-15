@@ -42,7 +42,7 @@ const SpeakerCard = ({ speaker }: { speaker: Speaker }) => {
     >
       {/* --- MOBILE: horizontal card (< sm), tap to expand --- */}
       <div
-        className="sm:hidden border border-[#fd00ff]/50 rounded-lg bg-[#000018] overflow-hidden transition-all duration-300 cursor-pointer"
+        className="sm:hidden border border-[#fd00ff]/50 rounded-card bg-[#000018] overflow-hidden transition-all duration-300 cursor-pointer"
         onClick={() => setExpanded((v) => !v)}
       >
         <div className="relative overflow-hidden">
@@ -56,7 +56,7 @@ const SpeakerCard = ({ speaker }: { speaker: Speaker }) => {
           </div>
 
           {/* Info — text drives height, padded left to clear the photo */}
-          <div className="pl-[7.5rem] p-3 bg-gradient-to-r from-[#000018] to-[#66147a]/20 flex flex-col gap-1">
+          <div className="pl-[7.5rem] p-3 bg-[linear-gradient(180deg,#000018_0%,rgba(102,20,122,0.35)_50%,#000018_100%)] flex flex-col gap-1">
             <h3 className="text-base font-bold text-white font-sans leading-tight">
               {speaker.name}
             </h3>
@@ -103,7 +103,7 @@ const SpeakerCard = ({ speaker }: { speaker: Speaker }) => {
       </div>
 
       {/* --- DESKTOP: vertical card (sm+) --- */}
-      <div className="hidden sm:flex h-full border border-[#fd00ff]/50 rounded-lg bg-[#000018] overflow-hidden flex-col transition-all duration-300 relative">
+      <div className="hidden sm:flex h-full border border-[#fd00ff]/50 rounded-card bg-[#000018] overflow-hidden flex-col transition-all duration-300 relative">
         {/* Photo — 1:1 square */}
         <div className="relative w-full aspect-square bg-[#0a0614] overflow-hidden flex-shrink-0">
           <img
@@ -115,7 +115,8 @@ const SpeakerCard = ({ speaker }: { speaker: Speaker }) => {
 
         {/* Info area */}
         <div className="flex-1">
-          <div className="p-5 bg-gradient-to-b from-[#000018] to-[#66147a]/20 flex flex-col justify-between h-full border-t border-[#ffffff]/5">
+          {/* Gradient liniowy: tło → fiolet na środku → tło */}
+          <div className="p-5 bg-[linear-gradient(180deg,#000018_0%,rgba(102,20,122,0.35)_50%,#000018_100%)] flex flex-col justify-between h-full border-t border-[#ffffff]/5">
             <div>
               <div className="flex justify-between items-start mb-2">
                 <h3 className="text-xl font-bold text-white font-sans leading-tight">
@@ -154,7 +155,7 @@ const SpeakerCard = ({ speaker }: { speaker: Speaker }) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
-              className="absolute inset-0 z-10 flex flex-col p-6 overflow-hidden rounded-lg"
+              className="absolute inset-0 z-10 flex flex-col p-6 overflow-hidden rounded-card"
               style={{
                 background:
                   "linear-gradient(180deg, rgba(0,0,24,0.95) 0%, rgba(102,20,122,0.4) 100%)",
@@ -191,18 +192,14 @@ export const SpeakersSection = () => {
   return (
     <section id="speakers" className="py-24 bg-[#000018] relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-[#ffffff]/5 pb-8">
-          <div className="text-left w-full">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-2 font-sans">
-              POPRZEDNI PRELEGENCI<span className="text-[#fd00ff]">.</span>
-            </h2>
-            <p className="text-gray-400 font-display text-xl">
-              {">>>"} LOAD_SPEAKERS_MODULE()
-            </p>
-          </div>
-          <div className="hidden md:block">
-            <Badge color="green">{speakers.length} EXPERTS LOADED</Badge>
-          </div>
+        <div className="flex flex-col items-center gap-8 mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-white font-sans text-center">
+            PRELEGENCI 2026<span className="text-kiss-pink">.</span>
+          </h2>
+          {/* Liquid glass jak w makiecie (136×41, promień 24) */}
+          <span className="kiss-liquid-glass inline-flex h-[41px] items-center justify-center px-[21px] font-display text-base uppercase leading-6 tracking-[1.6px] text-kiss-accent">
+            {speakers.length} EKSPERTÓW
+          </span>
         </div>
         <motion.div
           initial="hidden"

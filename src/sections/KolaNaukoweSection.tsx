@@ -34,47 +34,81 @@ export const KolaNaukoweSection = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
+                    className="text-center mb-12"
                 >
-                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 font-sans">
-                        POPRZEDNIE KOŁA NAUKOWE
+                    <h2 className="text-3xl md:text-4xl font-bold text-white font-sans">
+                        KOŁA NAUKOWE 2026<span className="text-kiss-pink">.</span>
                     </h2>
                 </motion.div>
 
-                {/* Siatka kół naukowych */}
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    variants={containerVariants}
-                    className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 max-w-5xl mx-auto"
-                >
-                    {kolaNaukowe.map((kolo) => (
-                        <motion.a
-                            key={kolo.name}
-                            href={kolo.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            variants={itemVariants}
-                            whileHover={{ scale: 1.05, filter: 'brightness(1.15)' }}
-                            className="group relative flex flex-col items-center gap-4 p-5 border border-[#fd00ff]/50 bg-white/5 rounded-xl backdrop-blur-sm hover:border-[#fd00ff]/60 hover:bg-white/10 transition-colors duration-300 cursor-pointer"
-                        >
-                            {/* Logo */}
-                            <div className={`rounded-lg p-3 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 ${kolo.name !== 'Solvro' ? 'bg-white' : ''}`}>
-                                <img
-                                    src={kolo.logo}
-                                    alt={`Logo ${kolo.name}`}
-                                    className="h-16 w-auto object-contain"
-                                />
-                            </div>
+                {(() => {
+                    const partner = kolaNaukowe.find((k) => k.name === 'Solvro');
+                    const kola = kolaNaukowe.filter((k) => k.name !== 'Solvro');
+                    return (
+                        <>
+                            {/* Partner technologiczny – duża karta */}
+                            {partner && (
+                                <motion.div
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, amount: 0.2 }}
+                                    variants={itemVariants}
+                                    className="flex justify-center mb-16"
+                                >
+                                    <motion.a
+                                        href={partner.url}
+                                        aria-label={`${partner.name} – partner technologiczny`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        whileHover={{ scale: 1.05 }}
+                                        className="relative flex flex-col items-center justify-center gap-4 w-full max-w-[375px] h-[163px] px-6 kiss-liquid-glass hover:z-10 cursor-pointer"
+                                    >
+                                        <img
+                                            src={partner.logo}
+                                            alt={`Logo ${partner.name}`}
+                                            className="h-16 w-auto object-contain"
+                                        />
+                                        <span className="text-sm font-bold text-white font-sans text-center">
+                                            Partner technologiczny
+                                        </span>
+                                    </motion.a>
+                                </motion.div>
+                            )}
 
-                            {/* Nazwa koła */}
-                            <span className="text-sm font-bold text-white font-sans text-center tracking-wide leading-tight">
-                                {kolo.name !== 'Solvro' ? kolo.name : 'Partner technologiczny'}
-                            </span>
-                        </motion.a>
-                    ))}
-                </motion.div>
+                            {/* Siatka kół naukowych */}
+                            <motion.div
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={containerVariants}
+                                className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-[26px] max-w-[1024px] mx-auto"
+                            >
+                                {kola.map((kolo) => (
+                                    <motion.a
+                                        key={kolo.name}
+                                        href={kolo.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        variants={itemVariants}
+                                        whileHover={{ scale: 1.05 }}
+                                        className="group relative flex flex-col items-center justify-center gap-4 min-h-[163px] px-4 py-5 kiss-liquid-glass hover:z-10 cursor-pointer"
+                                    >
+                                        <div className="h-[88px] flex items-center justify-center rounded-lg bg-white p-1 overflow-hidden">
+                                            <img
+                                                src={kolo.logo}
+                                                alt={`Logo ${kolo.name}`}
+                                                className="h-full w-auto max-w-[170px] object-contain"
+                                            />
+                                        </div>
+                                        <span className="text-sm font-bold text-white font-sans text-center leading-tight">
+                                            {kolo.name}
+                                        </span>
+                                    </motion.a>
+                                ))}
+                            </motion.div>
+                        </>
+                    );
+                })()}
             </div>
         </section>
     );

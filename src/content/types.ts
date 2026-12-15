@@ -16,6 +16,7 @@ export interface HeroData {
     cta: string;
     ctaLink: string;
     conferenceDate: string; // ISO date string
+    comingSoon: string; // napis pod datą/lokalizacją (np. "SZCZEGÓŁY JUŻ WKRÓTCE")
 }
 
 export interface Speaker {
@@ -121,15 +122,28 @@ export interface NavLink {
     href: string;
 }
 
+export interface NavCta {
+    label: string;
+    href: string;
+    variant: "outline" | "solid";
+}
+
 export interface ContactPerson {
     name: string;
     role: string;
     email: string;
     photoUrl: string;
+    linkedinUrl?: string;
+}
+
+export interface SocialLink {
+    name: "linkedin" | "instagram" | "facebook";
+    href: string;
 }
 
 export interface FooterData {
     contacts: ContactPerson[];
+    socials: SocialLink[];
     regulaminUrl: string;
     copyright: string;
 }

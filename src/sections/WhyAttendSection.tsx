@@ -1,5 +1,4 @@
 import { motion, type Variants } from "framer-motion";
-import { Badge } from "../components/ui/Badge";
 import { whyAttendCards, type WhyAttendCard } from "../content";
 
 const containerVariants: Variants = {
@@ -141,94 +140,55 @@ const iconMap: Record<WhyAttendCard["iconKey"], React.ReactNode> = {
   inspiration: <InspirationIcon />,
 };
 
+/**
+ * Karta "Dlaczego warto" wg makiety (Component 4): liquid glass jak kafelki partnerów
+ * (tło #f6ecff @5%, promień 24 px, jasna krawędź), ikona w ramce 56 px w kolorze akcentu,
+ * tytuł Jersey 10 18 px, opis Inter 14 px #9ca3af.
+ * Hover (wariant z makiety): delikatny gradient 135° w kolorze akcentu + wewnętrzna poświata.
+ */
 const WhyAttendCardComponent = ({
   card,
-  index,
   className,
 }: {
   card: WhyAttendCard;
-  index: number;
   className?: string;
 }) => {
   return (
     <motion.div
       variants={cardVariants}
-      className={`group relative ${className || ""}`}
-      style={
-        {
-          "--accent-color": card.accentColor,
-          "--border-color": card.borderColor,
-        } as React.CSSProperties
-      }
+      className={`group relative flex flex-col p-6 kiss-liquid-glass ${className || ""}`}
     >
+      {/* Poświata na hover */}
       <div
-        className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2"
-        style={{ borderColor: card.borderColor }}
-      />
-      <div
-        className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2"
-        style={{ borderColor: card.borderColor }}
-      />
-      <div
-        className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2"
-        style={{ borderColor: card.borderColor }}
-      />
-      <div
-        className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2"
-        style={{ borderColor: card.borderColor }}
-      />
-
-      <div
-        className="relative h-full p-6 bg-[#000018] border transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          borderColor: `${card.borderColor}40`,
-          boxShadow: `4px 4px 0px ${card.borderColor}20`,
+          backgroundImage: `linear-gradient(135deg, ${card.accentColor}10 0%, ${card.accentColor}00 50%)`,
+          boxShadow: `inset 0 0 30px ${card.accentColor}0f`,
         }}
-      >
+      />
+
+      <div className="relative flex flex-col gap-[10.8px]">
         <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border-2"
           style={{
-            background: `linear-gradient(135deg, ${card.accentColor}10 0%, transparent 50%)`,
-            boxShadow: `inset 0 0 30px ${card.accentColor}10`,
+            borderColor: card.borderColor,
+            backgroundColor: `${card.accentColor}10`,
           }}
-        />
-
-        <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.3)_50%)] bg-[length:100%_4px] pointer-events-none opacity-5" />
-
-        <div className="relative z-10">
-          <div
-            className="w-14 h-14 flex items-center justify-center mb-4 border-2 transition-all duration-300 group-hover:scale-110"
-            style={{
-              borderColor: card.borderColor,
-              backgroundColor: `${card.accentColor}10`,
-            }}
-          >
-            {iconMap[card.iconKey]}
-          </div>
-
-          <div
-            className="absolute top-4 right-4 font-display text-xs opacity-30"
-            style={{ color: card.accentColor }}
-          >
-            {String(index + 1).padStart(2, "0")}
-          </div>
-
-          <h3
-            className="font-display text-lg tracking-wider mb-3 transition-colors duration-300"
-            style={{ color: card.accentColor }}
-          >
-            {card.title}
-          </h3>
-
-          <p className="text-gray-400 text-sm font-sans leading-relaxed">
-            {card.description}
-          </p>
-
-          <div
-            className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-500"
-            style={{ backgroundColor: card.accentColor }}
-          />
+        >
+          {iconMap[card.iconKey]}
         </div>
+
+        <h3
+          className="pt-[5px] font-display text-lg leading-7 tracking-[0.9px]"
+          style={{ color: card.accentColor }}
+        >
+          {card.title}
+        </h3>
+
+        <p className="font-sans text-sm leading-[22.75px] text-gray-400">
+          {card.description}
+        </p>
       </div>
     </motion.div>
   );
@@ -247,9 +207,8 @@ export const WhyAttendSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <Badge color="purple">MISSION BRIEFING</Badge>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mt-4 mb-4 font-sans">
-            DLACZEGO WARTO BYŁO SIĘ POJAWIĆ<span className="text-[#fd00ff]">?</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 font-sans">
+            DLACZEGO WARTO SIĘ POJAWIĆ<span className="text-[#fd00ff]">?</span>
           </h2>
         </motion.div>
 
@@ -264,25 +223,11 @@ export const WhyAttendSection = () => {
             <WhyAttendCardComponent
               key={index}
               card={card}
-              index={index}
               className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)]"
             />
           ))}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-16 text-center"
-        >
-          <div className="inline-flex items-center gap-2 text-gray-600 font-display text-sm tracking-widest">
-            <span className="w-8 h-[1px] bg-gray-700" />
-            <span>SYSTEM_MSG: JOIN_US</span>
-            <span className="w-8 h-[1px] bg-gray-700" />
-          </div>
-        </motion.div>
       </div>
     </section>
   );

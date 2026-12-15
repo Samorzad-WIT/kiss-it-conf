@@ -8,10 +8,10 @@ export const PatronsSection = () => {
     >
       <div className="max-w-7xl mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 font-sans">
-          POPRZEDNI PATRONI
+          PATRONI 2026<span className="text-kiss-pink">.</span>
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-stretch">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-[26px] max-w-[1024px] mx-auto items-stretch">
           {patrons.map((patron, i) => (
             <a
               key={i}
@@ -21,9 +21,9 @@ export const PatronsSection = () => {
               className="block h-full"
             >
               <div
-                className="p-4 border bg-white/5 rounded-lg backdrop-blur-sm 
-                           hover:scale-110 border-[#fd00ff]/50 
-                           transition-all duration-300 cursor-pointer flex flex-col items-center gap-4 group h-full justify-start"
+                className="p-4 kiss-liquid-glass 
+                           hover:scale-110 hover:z-10
+                           transition-[transform,background-color] duration-300 cursor-pointer flex flex-col items-center gap-4 group h-full justify-start"
               >
                 <div className="w-full h-32 flex items-center justify-center p-2 bg-white rounded-lg">
                   <img

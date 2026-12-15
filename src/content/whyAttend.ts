@@ -21,7 +21,7 @@ export const whyAttendCards: WhyAttendCard[] = [
         iconKey: "practice",
         title: "PRAKTYKA > TEORIA",
         description:
-            "Można było dowiedzieć się, jak świadomie budować karierę i rozwijać kompetencje, które dadzą Ci realną przewagę na rynku pracy.",
+            "Można dowiedzieć się, jak świadomie budować karierę i rozwijać kompetencje, które dadzą Ci realną przewagę na rynku pracy.",
         accentColor: "#6715ff",
         borderColor: "#6715ff",
     },

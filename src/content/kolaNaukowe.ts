@@ -8,6 +8,12 @@ export const kolaNaukowe: KoloNaukowe[] = [
     label: "Partner Technologiczny",
   },
   {
+    name: "PWr In Space",
+    url: "https://pwrinspace.pwr.edu.pl/",
+    logo: "/kola_naukowe/pwr-in-space.png",
+    label: "Koło Naukowe",
+  },
+  {
     name: "Algo",
     url: "https://www.algo.pwr.edu.pl/",
     logo: "/kola_naukowe/algo.png",
@@ -47,12 +53,6 @@ export const kolaNaukowe: KoloNaukowe[] = [
     name: "White Hats",
     url: "https://whitehats.pwr.edu.pl/",
     logo: "/kola_naukowe/whitehats.png",
-    label: "Koło Naukowe",
-  },
-  {
-    name: "PWr In Space",
-    url: "https://pwrinspace.pwr.edu.pl/",
-    logo: "/kola_naukowe/pwr-in-space.png",
     label: "Koło Naukowe",
   },
 ];

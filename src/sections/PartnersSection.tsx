@@ -40,16 +40,11 @@ const PartnerCard = ({ partner, tier }: PartnerCardProps) => {
   const CardContent = (
     <motion.div
       variants={itemVariants}
-      whileHover={{
-        scale: 1.05,
-        filter: "brightness(1.15)"
-      }}
+      whileHover={{ scale: 1.05 }}
       className={`
-        group relative p-5
-        border ${config.borderColor} border-opacity-20 
-        bg-white/5 rounded-xl backdrop-blur-sm 
-        hover:border-opacity-60 hover:bg-white/10
-        transition-colors duration-300 cursor-pointer
+        group relative p-6
+        kiss-liquid-glass 
+        hover:z-10 cursor-pointer
         inline-flex flex-col items-center justify-center
         w-fit h-fit
       `}
@@ -164,7 +159,7 @@ export const PartnersSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 font-sans">
-            {partnersSectionHeader.title}
+            {partnersSectionHeader.title}<span className="text-kiss-pink">.</span>
           </h2>
           <p className="text-gray-400 font-sans max-w-2xl mx-auto">
             {partnersSectionHeader.subtitle}
@@ -195,7 +190,7 @@ export const PartnersSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.6 }}
-          className="mt-20 p-8 md:p-12 border border-dashed border-gray-700 rounded-2xl max-w-3xl mx-auto bg-[#000018]/80 backdrop-blur-sm text-center"
+          className="mt-20 p-8 md:p-12 border border-dashed border-gray-700 rounded-card shadow-[0_0_15px_rgba(253,0,255,0.75)] max-w-3xl mx-auto bg-[#000018]/80 backdrop-blur-sm text-center"
         >
           <h3 className="text-2xl md:text-3xl text-white font-display mb-3 tracking-wide">
             {partnerCta.title}
@@ -206,10 +201,9 @@ export const PartnersSection = () => {
           <a
             href={partnerCta.linkHref}
             download
-            className="inline-flex items-center gap-2 text-[#24ff54] font-display text-lg hover:underline tracking-widest transition-all hover:gap-4"
+            className="inline-block rounded-card bg-[#F6ECFF] px-8 py-1 text-[black] font-display text-lg hover:underline tracking-widest transition-all hover:gap-4"
           >
-            <span>{'>>>'}</span>
-            <span>{partnerCta.linkText}</span>
+            {partnerCta.linkText}
           </a>
         </motion.div>
       </div>

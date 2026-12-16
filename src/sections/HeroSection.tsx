@@ -1,6 +1,7 @@
 import { motion, type Variants } from 'framer-motion';
 import { Calendar, MapPin } from 'lucide-react';
 import { GlitchHeader } from '../components/ui/GlitchHeader';
+import { NeonButton } from '../components/ui/NeonButton';
 import { heroData } from '../content';
 
 const containerVariants: Variants = {
@@ -117,6 +118,12 @@ export const HeroSection = () => {
           {heroData.subtitle}
         </motion.p>
 
+        <motion.div variants={itemVariants} className="mt-10 flex justify-center">
+          <NeonButton href={heroData.ctaLink} dataTrack="zapisy">
+            {heroData.cta}
+          </NeonButton>
+        </motion.div>
+
         <motion.div
           variants={itemVariants}
           className="mt-12 flex flex-col items-center justify-center gap-4 font-sans text-white md:flex-row md:gap-12"
@@ -139,13 +146,6 @@ export const HeroSection = () => {
             </span>
           </div>
         </motion.div>
-
-        <motion.p
-          variants={itemVariants}
-          className="mt-4 font-display text-xl uppercase leading-8 tracking-[4px] text-white/50 sm:text-2xl sm:tracking-[7.2px]"
-        >
-          {heroData.comingSoon}
-        </motion.p>
       </motion.div>
 
       {/* Dolny gradient (128 px) */}

@@ -8,47 +8,59 @@ const socialIconImages: Partial<Record<SocialLink['name'], string>> = {
   facebook: '/icons/facebook.png',
 };
 
-const ContactCard = ({ person }: { person: ContactPerson }) => (
-  <div className="flex flex-row gap-4 w-full lg:w-auto">
-    <img
-      src={person.photoUrl}
-      alt={person.name}
-      className="h-[120px] w-[120px] object-cover rounded-lg border border-kiss-ice flex-shrink-0 bg-[#1a1a2e]"
-    />
+const socialTrackLabel: Record<SocialLink['name'], string> = {
+  linkedin: 'linkedin-wydarzenie',
+  instagram: 'instagram-team-w4n',
+  facebook: 'facebook-wydarzenie',
+};
 
-    <div className="flex flex-col gap-3 min-w-0">
-      <div className="flex flex-col gap-0.5 bg-kiss-lavender rounded-md px-2.5 py-1.5">
-        <h3 className="text-[#050510] font-bold text-lg leading-tight">
-          {person.name}
-        </h3>
-        <p className="text-[#050510]/80 text-xs leading-snug">{person.role}</p>
-      </div>
+const ContactCard = ({ person }: { person: ContactPerson }) => {
+  const personSlug = person.name.toLowerCase().replace(/\s+/g, '-');
 
-      <div className="flex flex-col gap-1.5 pl-1">
-        <a
-          href={`mailto:${person.email}`}
-          className="flex items-center gap-2 text-kiss-lavender hover:text-white transition-colors text-xs group"
-        >
-          <Mail className="w-3.5 h-3.5 flex-shrink-0" />
-          <span className="truncate group-hover:underline">{person.email}</span>
-        </a>
-        {person.linkedinUrl && (
+  return (
+    <div className="flex flex-row gap-4 w-full lg:w-auto">
+      <img
+        src={person.photoUrl}
+        alt={person.name}
+        className="h-[120px] w-[120px] object-cover rounded-lg border border-kiss-ice flex-shrink-0 bg-[#1a1a2e]"
+      />
+
+      <div className="flex flex-col gap-3 min-w-0">
+        <div className="flex flex-col gap-0.5 bg-kiss-lavender rounded-md px-2.5 py-1.5">
+          <h3 className="text-[#050510] font-bold text-lg leading-tight">
+            {person.name}
+          </h3>
+          <p className="text-[#050510]/80 text-xs leading-snug">{person.role}</p>
+        </div>
+
+        <div className="flex flex-col gap-1.5 pl-1">
           <a
-            href={person.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-kiss-lavender hover:text-white transition-colors text-xs"
+            href={`mailto:${person.email}`}
+            data-track={`email-${personSlug}`}
+            className="flex items-center gap-2 text-kiss-lavender hover:text-white transition-colors text-xs group"
           >
-            <img src="/icons/linkedin.png" alt="" className="w-[18px] h-[18px] -m-0.5 flex-shrink-0" />
-            <span className="truncate underline">
-              {person.linkedinUrl.replace(/^https?:\/\/(www\.)?/, '')}
-            </span>
+            <Mail className="w-3.5 h-3.5 flex-shrink-0" />
+            <span className="truncate group-hover:underline">{person.email}</span>
           </a>
-        )}
+          {person.linkedinUrl && (
+            <a
+              href={person.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track={`linkedin-${personSlug}`}
+              className="flex items-center gap-2 text-kiss-lavender hover:text-white transition-colors text-xs"
+            >
+              <img src="/icons/linkedin.png" alt="" className="w-[18px] h-[18px] -m-0.5 flex-shrink-0" />
+              <span className="truncate underline">
+                {person.linkedinUrl.replace(/^https?:\/\/(www\.)?/, '')}
+              </span>
+            </a>
+          )}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const SocialIcon = ({ link }: { link: SocialLink }) => {
   const image = socialIconImages[link.name];
@@ -56,6 +68,7 @@ const SocialIcon = ({ link }: { link: SocialLink }) => {
     <a
       href={link.href}
       aria-label={link.name}
+      data-track={socialTrackLabel[link.name]}
       target="_blank"
       rel="noreferrer noopener"
       className="block transition-opacity hover:opacity-70"
@@ -87,8 +100,21 @@ export const Footer = () => (
 
       <div className="h-px w-full max-w-[840px] mx-auto bg-white/10 mb-8" />
 
-      <div className="w-full text-center text-white/50 text-sm font-sans">
-        {footerData.copyright}
+      <div className="flex flex-col items-center gap-3 text-center">
+        {footerData.regulaminUrl && (
+          <a
+            href={footerData.regulaminUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="regulamin"
+            className="text-white/70 hover:text-white text-sm underline underline-offset-2 transition-colors"
+          >
+            Regulamin wydarzenia
+          </a>
+        )}
+        <div className="w-full text-white/50 text-sm font-sans">
+          {footerData.copyright}
+        </div>
       </div>
     </div>
   </footer>

@@ -1,12 +1,10 @@
 /**
  * Śledzenie kliknięć w Umami (skrypt analytics.solvro.pl w index.html).
  *
- * Jeden nasłuchiwacz na całym dokumencie łapie kliknięcia w linki (<a href>)
- * i elementy z atrybutem data-track. Każde kliknięcie trafia do Umami jako
- * zdarzenie "klik-<sekcja>" (np. klik-partners, klik-nav, klik-footer)
- * z danymi { label, href }, więc w panelu widać liczbę kliknięć per sekcja i per element.
+ * Każde kliknięcie to osobne zdarzenie o czytelnej nazwie (np. klik-linkedin-amelia-sroczynska,
+ * klik-instagram-team-w4n, klik-zapisy, klik-regulamin) — nie ogólne "klik-footer".
  *
- * Nazwę elementu można nadpisać atrybutem data-track="…".
+ * Priorytet nazwy: data-track → aria-label → tekst linku → alt obrazka.
  */
 
 type UmamiData = Record<string, string | number>;
@@ -16,6 +14,15 @@ declare global {
     umami?: { track: (event: string, data?: UmamiData) => void };
   }
 }
+
+const slug = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
 
 const clean = (text: string | null | undefined) =>
   (text ?? '').replace(/\s+/g, ' ').trim().slice(0, 100);
@@ -47,9 +54,12 @@ export const initClickTracking = () => {
     (e) => {
       const el = (e.target as Element | null)?.closest<HTMLElement>('a[href], [data-track]');
       if (!el) return;
-      trackEvent(`klik-${areaOf(el)}`, {
-        label: labelOf(el),
+      const label = labelOf(el);
+      const name = slug(label) || 'bez-nazwy';
+      trackEvent(`klik-${name}`, {
+        label,
         href: el.getAttribute('href') ?? '',
+        miejsce: areaOf(el),
       });
     },
     { capture: true },
